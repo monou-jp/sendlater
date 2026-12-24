@@ -1,6 +1,6 @@
 {
   "name": "sendlater",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "電波が切れても入力を預かり、つながったら送るライブラリ",
   "main": "sendlater.js",
   "unpkg": "sendlater.min.js",
@@ -10,13 +10,31 @@
     "sendlater.min.js"
   ],
   "scripts": {
+    "build": "node scripts/build.js",
     "test": "node --test"
   },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "offline",
+    "form",
+    "indexeddb",
+    "queue",
+    "retry",
+    "idempotency"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/monou-jp/sendlater.git"
   },
+  "bugs": {
+    "url": "https://github.com/monou-jp/sendlater/issues"
+  },
   "homepage": "https://monou-jp.github.io/sendlater/",
   "author": "門王 (https://monou.jp)",
-  "license": "BSD-3-Clause"
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "terser": "^5.36.0"
+  }
 }

@@ -1,40 +1,72 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SendLater | 電波が切れても入力を預かり、つながったら送るライブラリ</title><meta name="description" content="巡回、訪問、倉庫、地下。電波の届かない場所で送信を押しても、入力が消えないようにします。端末の中に預かり、つながった時点で、古いものから順に送ります。"><link rel="canonical" href="https://monou-jp.github.io/sendlater/">
+<title>SendLater | 電波が切れても入力を預かり、つながったら送るライブラリ</title>
+<meta name="description" content="巡回、訪問、倉庫、地下。電波の届かない場所で送信を押しても、入力が消えないようにします。端末の中に預かり、つながった時点で、古いものから順に送ります。">
+<link rel="canonical" href="https://monou-jp.github.io/sendlater/">
 <meta property="og:type" content="website"><meta property="og:title" content="SendLater | 電波が切れても入力を預かり、つながったら送るライブラリ"><meta property="og:description" content="巡回、訪問、倉庫、地下。電波の届かない場所で送信を押しても、入力が消えないようにします。端末の中に預かり、つながった時点で、古いものから順に送ります。"><meta property="og:url" content="https://monou-jp.github.io/sendlater/"><meta property="og:image" content="https://monou-jp.github.io/sendlater/img/og.png"><meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a}*{box-sizing:border-box}html{scroll-padding-top:1rem}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}.w{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-.top{background:var(--key);color:#fff;padding:2.75rem 0 2.25rem}.top h1{margin:0;font:700 2.5rem/1.2 Consolas,Menlo,monospace}.top p{margin:.6rem 0 0;max-width:46em}.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
-.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a,main a,footer a{color:var(--key)}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
-h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem}li{margin:.3rem 0}pre{margin:0;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
-.scroll,.shot{overflow-x:auto}.flow{width:100%;min-width:42rem;display:block}figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto}
-dl{margin:0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:14rem 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid var(--line)}dt{font-weight:700}dd{margin:0}.cmds p{margin:0 0 .3rem}.cmds>div{margin-bottom:1.1rem}
-footer{margin-top:4rem!important;padding-top:1.5rem!important;padding-bottom:2.5rem!important;border-top:1px solid var(--line);color:var(--sub)}a:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.3rem 1rem}dl div{grid-template-columns:1fr;gap:0}.shot img{max-width:none;width:46rem}.top h1{font-size:2rem}}
-.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}
-.demo p{margin:.2rem 0 .8rem}.demo>div>:last-child{margin-bottom:0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft)}
-.scroll{overflow-x:auto}.live label{display:block;margin:0 0 .8rem;font-weight:700}.live input:not([type=checkbox]):not([type=file]):not([type=hidden]):not(.warekiinput-pick),.live textarea,.live select{display:block;width:100%;max-width:26rem;font:inherit;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
-.live input,.live textarea,.live select{font-weight:400!important}.chips{margin-top:.9rem}.live textarea{max-width:none}.live fieldset{border:1px solid var(--line);border-radius:.35rem;margin:0 0 .8rem}.live fieldset label{display:inline-block;font-weight:400;margin-right:1rem}
-.live [aria-invalid=true]{border-color:#b3261e!important}
-.live>button,.live form>button,.ctl button,.chips button{font:inherit;padding:.4rem 1rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer;margin:0 .3rem .4rem 0}.chips button,.ctl button{background:#fff;color:var(--key)}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
-.ctl{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:end;margin-top:1rem!important}.ctl label{margin:0}.err{color:#b3261e;font-weight:700}
-output{display:block;white-space:pre-wrap;font-family:Consolas,Menlo,monospace;font-size:.9rem}
-.sheet{border:1px dashed var(--line);padding:1rem;margin-top:.8rem}
-.demo pre{border-radius:0}.start li{margin:.8rem 0}
-.demo h3{font-size:1.15rem;margin:0 0 .3rem}.demo .flow{min-width:0}.live .sheet button,.live li button{font:inherit;padding:.25rem .8rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
-.top h1{font-family:inherit}.shot.js img{border:1px solid var(--line);border-radius:.5rem}.shot.js img{max-width:100%;width:auto}</style>
-<script>(function(){var real=window.fetch.bind(window);window.fetch=function(u,o){if(!/demo-post$/.test(String(u)))return real(u,o);
+:root{--ink:#1b2a36;--sub:#526371;--line:#d3dbe2;--soft:#f3f6f8;--key:#0b5c7a;--warn:#fff7e8;--warn-line:#e0b36a;color-scheme:light}
+*{box-sizing:border-box}html{scroll-padding-top:1rem;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font:16px/1.8 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif}
+.w{max-width:72rem;margin:0 auto;padding:0 1rem}
+.top{background:var(--key);color:#fff;padding:2.5rem 0 2rem}.top h1{margin:0;font-size:2.5rem;line-height:1.2}.top p{margin:.6rem 0 0;max-width:46em}
+.top .t{font-size:1.2rem;font-weight:700}.top .meta{font-size:.92rem;opacity:.9}.top nav{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}.top a{color:#fff}
+.lay{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:2.5rem}
+.toc{position:sticky;top:1rem;align-self:start;margin-top:3rem;display:flex;flex-direction:column;gap:.35rem;font-size:.95rem}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+a{color:var(--key)}.top a{color:#fff}
+h2{font-size:1.45rem;line-height:1.4;margin:3rem 0 .9rem;padding-bottom:.3rem;border-bottom:2px solid var(--line)}h3{font-size:1.1rem;margin:1.6rem 0 .4rem}li{margin:.3rem 0}
+pre{margin:0 0 1rem;padding:.8rem 1rem;background:#16222c;color:#e8eef3;overflow:auto;border-radius:.45rem;font:.88rem/1.7 Consolas,Menlo,monospace}
+code{font-family:Consolas,Menlo,monospace}:not(pre)>code{background:var(--soft);padding:.1em .35em;border-radius:.25em;overflow-wrap:anywhere}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig{width:100%;min-width:36rem;display:block}
+figure{margin:0 0 2rem}figcaption{font-weight:700;margin-bottom:.5rem}.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:.5rem}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:0 0 1rem}th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}th{background:var(--soft);white-space:nowrap}
+.note{background:var(--warn);border:1px solid var(--warn-line);border-radius:.45rem;padding:.8rem 1rem;margin:1rem 0}.note p{margin:.2rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:1rem 0}.cards div{border:1px solid var(--line);border-radius:.5rem;padding:.9rem 1rem}.cards b{display:block;margin-bottom:.2rem}.cards p{margin:0;color:var(--sub);font-size:.95rem}
+.ba td:first-child{color:var(--sub)}
+.steps>li{margin:1rem 0}
+.demo{border:1px solid var(--line);border-radius:.5rem;margin:0 0 1.5rem;overflow:hidden}.demo>div{padding:1.25rem}.demo>.live{border-top:1px solid var(--line)}.demo p{margin:.2rem 0 .8rem}.demo pre{border-radius:0;margin:0}
+.live label{display:block;margin:0 0 .8rem;font-weight:700}
+.live input[name],.live select{display:block;width:100%;max-width:26rem;font:inherit;font-weight:400;padding:.45rem .6rem;border:1px solid #8a95a3;border-radius:.35rem;background:#fff;color:inherit}
+.live form>button{font:inherit;padding:.4rem 1.2rem;border:1px solid var(--key);background:var(--key);color:#fff;border-radius:.35rem;cursor:pointer}
+.live li button{font:inherit;font-size:.9rem;padding:.15rem .7rem;margin-left:.4rem;border:1px solid var(--key);background:#fff;color:var(--key);border-radius:.35rem;cursor:pointer}
+.live [data-state=saved]{color:#8a5300;font-weight:700}.live [data-state=sent]{color:#1d6b35;font-weight:700}.live [data-state=failed]{color:#b3261e;font-weight:700}
+.sw{display:flex!important;align-items:center;gap:.5rem}.sw input{width:1.3rem;height:1.3rem}
+.got{background:var(--soft);border-radius:.4rem;padding:.6rem 1rem;margin-top:.5rem}.got ol{margin:.2rem 0;padding-left:1.4rem}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+footer{margin-top:4rem;padding-top:1.5rem;padding-bottom:2.5rem;border-top:1px solid var(--line);color:var(--sub)}
+@media(max-width:52rem){.lay{display:block}.toc{position:static;margin-top:1.5rem;flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem}.top h1{font-size:2rem}.shots{grid-template-columns:1fr}th{white-space:normal}}
+</style>
+<script>
+// このデモでは、サーバの代わりに画面の中で受け取る（demo-post への送信だけを横取りする）
+(function(){var real=window.fetch.bind(window);window.fetch=function(u,o){if(!/demo-post$/.test(String(u)))return real(u,o);
 return new Promise(function(ok,ng){setTimeout(function(){if(document.getElementById('off').checked)return ng(new TypeError('offline'));var li=document.createElement('li');li.textContent=o.body.get('place')+' / '+o.body.get('state')+'（番号 '+o.headers['Idempotency-Key'].slice(0,8)+'…）';document.getElementById('got').append(li);ok(new Response('ok'))},250)})}})();
-window.SENDLATER_CONFIG={user:'demo',interval:5};document.addEventListener('DOMContentLoaded',function(){document.getElementById('off').onchange=function(){if(!this.checked)SendLater.flush()};document.getElementById('f').addEventListener('reset',function(){var f=this;setTimeout(function(){f.place.value='2階 機械室'},0)})});</script>
+window.SENDLATER_CONFIG={user:'demo',interval:5};
+document.addEventListener('DOMContentLoaded',function(){document.getElementById('off').onchange=function(){if(!this.checked)SendLater.flush()};document.getElementById('f').addEventListener('reset',function(){var f=this;setTimeout(function(){f.place.value='2階 機械室'},0)})});
+</script>
 <script src="sendlater.js" defer></script></head><body>
-<header class="top"><div class="w"><h1>SendLater</h1><p class="t">電波が切れても入力を預かり、つながったら送るライブラリ</p><p>巡回、訪問、倉庫、地下。電波の届かない場所で送信を押しても、入力が消えないようにします。端末の中に預かり、つながった時点で、古いものから順に送ります。</p><p class="meta">依存ライブラリなし / 1ファイル（圧縮版 約8KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="https://github.com/monou-jp/sendlater">GitHub</a><a href="sendlater.min.js" download>圧縮版をダウンロード</a></nav></div></header>
-<div class="w lay"><nav class="toc" aria-label="目次"><a href="#use">こんなときに</a><a href="#flow">使い方の流れ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
-<h2 id="use">こんなときに</h2><ul><li>病棟や倉庫に、Wi-Fi の届かない場所がある</li><li>送信を押したら画面が消え、入力がやり直しになった</li><li>地下や山間部の現場で、写真つきの報告を送りたい</li><li>電波が戻ったあと、送ったかどうかを覚えておくのが大変</li></ul>
-<h2 id="flow">使い方の流れ</h2><div class="scroll"><img class="flow" src="img/flow.svg" alt="読み込む（sendlater.js を置き、script を1行足す） → 印を付ける（form に data-sendlater と書く） → 自動で送る（つながったら、古い順に送信）"></div>
-<h2 id="demo">試す</h2><section class="demo"><div><h3>巡回の記録</h3><p>「電波なし」にして送信すると、端末に預かります。「電波あり」に戻すと、古い順に送られます。このデモは、サーバの代わりに画面の中で受け取っています。</p></div><div class="live"><form method="post" action="demo-post" data-sendlater="rounds" data-sendlater-label="{place} の記録" id="f">
+<header class="top"><div class="w"><h1>SendLater</h1><p class="t">電波が切れても入力を預かり、つながったら送るライブラリ</p><p>巡回、訪問、倉庫、地下。電波の届かない場所で送信を押しても、入力が消えないようにします。端末の中に預かり、つながった時点で、古いものから順に送ります。</p><p class="meta">v1.1.0 / 依存ライブラリなし / 1ファイル（圧縮版 約10KB、gzip で約4KB） / BSD 3-Clause</p><nav><a href="#demo">この場で試す</a><a href="#start">導入のしかた</a><a href="https://github.com/monou-jp/sendlater">GitHub</a><a href="sendlater.min.js" download>圧縮版をダウンロード</a></nav></div></header>
+<div class="w lay"><nav class="toc" aria-label="目次"><a href="#what">どんなもの？</a><a href="#use">解決できること</a><a href="#how">しくみ</a><a href="#demo">試す</a><a href="#screen">画面の例</a><a href="#feat">できること</a><a href="#start">導入のしかた</a><a href="#server">サーバ側の準備</a><a href="#options">指定できる項目</a><a href="#api">JavaScript から使う</a><a href="#notes">注意点</a><a href="#env">動作環境</a></nav><main>
+
+<h2 id="what">どんなもの？</h2>
+<p>SendLater は、Web システムの入力画面（フォーム）に組み込んで使う、小さな部品（JavaScript のライブラリ）です。単体で動くアプリではありません。</p>
+<p>ふつうの Web の入力画面は、電波がない状態で「送信」を押すと、エラーになって入力が消えてしまいます。SendLater を組み込むと、送れなかった入力をその端末（スマートフォンやタブレット）の中に預かり、電波が戻った時点で自動で送ります。</p>
+<p>組み込むのは、Web システムを作る人・保守する人です。使う人（現場の担当者）は、特別な操作を覚える必要はありません。</p>
+
+<h2 id="use">解決できること</h2>
+<div class="scroll"><table class="ba"><thead><tr><th>困っていること</th><th>SendLater を入れると</th></tr></thead><tbody>
+<tr><td>病棟や倉庫に Wi-Fi の届かない場所があり、送信に失敗する</td><td>その場で預かり、電波の届く場所に戻ったら自動で送る</td></tr>
+<tr><td>送信を押したら画面が消え、入力がやり直しになった</td><td>先に端末へ書いてから送るので、入力が残る</td></tr>
+<tr><td>地下や山間部の現場で、写真つきの報告を送りたい</td><td>写真などの添付ファイルも一緒に預かる</td></tr>
+<tr><td>電波が戻ったあと、どれを送ったか覚えておくのが大変</td><td>送信待ちの件数と一覧を画面に出す</td></tr>
+<tr><td>送り直しで、同じ記録が二重に登録される</td><td>記録ごとに同じ番号を付けて送り、サーバ側で見分けられる</td></tr>
+</tbody></table></div>
+
+<h2 id="how">しくみ</h2>
+<div class="scroll"><img class="fig" src="img/how.svg" alt="送信を押すと、まず端末に書きます。電波があればすぐサーバへ送り、送れたら端末から消します。電波がなければ端末に預かったまま待ち、つながったら古い順にサーバへ送ります。"></div>
+<p>預かったものは、ブラウザの中の保存場所（IndexedDB）に入ります。ページを閉じても、端末の電源を切っても消えません。次にそのページを開いたとき、または電波が戻ったときに送ります。</p>
+
+<h2 id="demo">試す</h2><section class="demo"><div><h3>巡回の記録（デモ）</h3><p>「電波なしにする」に印を付けて送信すると、端末に預かります。印を外すと、古い順に送られます。このデモは、サーバの代わりに画面の中で受け取っています。実際のデータはどこにも送られません。</p></div><div class="live"><form method="post" action="demo-post" data-sendlater="rounds" data-sendlater-label="{place} の記録" id="f">
   <label>場所<input name="place" value="3階 倉庫" required></label>
   <label>状態<select name="state"><option>異常なし</option><option>要対応</option></select></label>
   <button>送信</button>
@@ -42,7 +74,8 @@ window.SENDLATER_CONFIG={user:'demo',interval:5};document.addEventListener('DOMC
 </form>
 <p data-sendlater-show hidden><b>送信待ち <span data-sendlater-count></span>件</b></p>
 <ul data-sendlater-list></ul>
-<p class="ctl"><label class="sw"><input type="checkbox" id="off"> 電波なしにする</label></p><p><b>サーバに届いたもの</b></p><ol id="got"></ol></div><pre><code>&lt;form method=&quot;post&quot; action=&quot;demo-post&quot; data-sendlater=&quot;rounds&quot; data-sendlater-label=&quot;{place} の記録&quot; id=&quot;f&quot;&gt;
+<label class="sw"><input type="checkbox" id="off"> 電波なしにする</label>
+<div class="got"><b>サーバに届いたもの</b><ol id="got"></ol></div></div><pre><code>&lt;form method=&quot;post&quot; action=&quot;demo-post&quot; data-sendlater=&quot;rounds&quot; data-sendlater-label=&quot;{place} の記録&quot;&gt;
   &lt;label&gt;場所&lt;input name=&quot;place&quot; value=&quot;3階 倉庫&quot; required&gt;&lt;/label&gt;
   &lt;label&gt;状態&lt;select name=&quot;state&quot;&gt;&lt;option&gt;異常なし&lt;/option&gt;&lt;option&gt;要対応&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
   &lt;button&gt;送信&lt;/button&gt;
@@ -51,9 +84,26 @@ window.SENDLATER_CONFIG={user:'demo',interval:5};document.addEventListener('DOMC
 &lt;p data-sendlater-show hidden&gt;&lt;b&gt;送信待ち &lt;span data-sendlater-count&gt;&lt;/span&gt;件&lt;/b&gt;&lt;/p&gt;
 &lt;ul data-sendlater-list&gt;&lt;/ul&gt;</code></pre></section>
 
-<h2 id="screen">画面の例</h2><figure><figcaption>電波がないときに送信した画面</figcaption><div class="shot js"><img src="img/saved.png" alt="電波がないときに送信した画面" loading="lazy"></div></figure><figure><figcaption>つながったあと</figcaption><div class="shot js"><img src="img/sent.png" alt="つながったあと" loading="lazy"></div></figure>
-<h2 id="feat">できること</h2><ul><li>今あるフォームに <code>data-sendlater</code> を付けるだけ</li><li>写真などの添付ファイルも一緒に預かる</li><li>送信の途中で画面が閉じても、先に端末へ書いてあるので残る</li><li>同じ記録に同じ番号を付けて送り、二重登録をサーバで見分けられる</li><li>順番を守って送る。途中でつまずいたら、そこで待つ</li><li>ログイン切れと、内容の誤りを見分けて知らせる</li><li>利用者ごとに分け、預かる期限も決められる</li></ul>
-<h2 id="start">導入のしかた</h2><ol class="start"><li><a href="sendlater.min.js" download>sendlater.min.js</a> をダウンロードして、サイトの中に置く</li><li>HTML に次のように書く（ファイル名は、置いたものに合わせる）</li></ol><pre class="solo"><code>&lt;form method=&quot;post&quot; action=&quot;/rounds&quot; enctype=&quot;multipart/form-data&quot;
+<h2 id="screen">画面の例</h2>
+<p>上のデモを実際に操作した画面です（場所の名前は架空のものです）。</p>
+<div class="shots"><figure><figcaption>電波がないときに送信した</figcaption><div class="shot"><img src="img/saved.png" width="606" height="552" alt="「電波が届かないため、この端末に預かりました」の表示と、送信待ち2件の一覧" loading="lazy"></div></figure><figure><figcaption>電波が戻ったあと</figcaption><div class="shot"><img src="img/sent.png" width="606" height="493" alt="送信待ちが消え、サーバに届いたもの2件が古い順に並んでいる" loading="lazy"></div></figure></div>
+
+<h2 id="feat">できること</h2><ul>
+<li>今あるフォームに <code>data-sendlater</code> を付けるだけで使える</li>
+<li>写真などの添付ファイルも一緒に預かる</li>
+<li>送信の途中で画面が閉じても、先に端末へ書いてあるので残る</li>
+<li>同じ記録に同じ番号（<code>Idempotency-Key</code>）を付けて送り、二重登録をサーバで見分けられる</li>
+<li>順番を守って送る。途中でつまずいたら、そこで待つ</li>
+<li>ログイン切れと、内容の誤りを見分けて知らせる。CSRF トークンも取り直せる</li>
+<li>利用者ごとに分け、預かる期限も決められる</li>
+<li>画面の文言をすべて変えられる。自分で作った画面から、送り直し・削除もできる</li>
+</ul>
+
+<h2 id="start">導入のしかた</h2>
+<ol class="steps">
+<li><a href="sendlater.min.js" download>sendlater.min.js</a> をダウンロードして、サイトの中に置きます。</li>
+<li>入力画面の HTML に、次のように書き足します。ファイル名は、置いたものに合わせてください。
+<pre><code>&lt;form method=&quot;post&quot; action=&quot;/rounds&quot; enctype=&quot;multipart/form-data&quot;
       data-sendlater=&quot;rounds&quot; data-sendlater-label=&quot;{place} の記録&quot;&gt;
   &lt;input name=&quot;place&quot;&gt;
   &lt;input type=&quot;file&quot; name=&quot;photo&quot; accept=&quot;image/*&quot;&gt;
@@ -63,17 +113,73 @@ window.SENDLATER_CONFIG={user:'demo',interval:5};document.addEventListener('DOMC
 &lt;p data-sendlater-show hidden&gt;送信待ち &lt;span data-sendlater-count&gt;&lt;/span&gt;件&lt;/p&gt;
 &lt;ul data-sendlater-list&gt;&lt;/ul&gt;
 
-&lt;script src=&quot;sendlater.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p><pre class="solo"><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/sendlater@1.0.0/sendlater.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
-<h2 id="options">指定できる項目</h2><div class="scroll"><table><thead><tr><th>指定</th><th>既定値</th><th>内容</th></tr></thead><tbody><tr><td><code>data-sendlater</code>（form）</td><td>なし</td><td>預かる対象にする。値は記録の種類の名前</td></tr><tr><td><code>data-sendlater-label</code>（form）</td><td>ページの題名</td><td>一覧に出す名前。<code>{欄の名前}</code> で入力値を使える</td></tr><tr><td><code>data-sendlater-next</code>（form）</td><td>なし</td><td>送れたときに移る URL</td></tr><tr><td><code>data-sendlater-keep</code>（form）</td><td>なし</td><td>送信後も入力を消さない</td></tr><tr><td><code>data-sendlater-message</code></td><td>なし</td><td>結果の文を出す場所</td></tr><tr><td><code>data-sendlater-count</code> / <code>-list</code> / <code>-show</code></td><td>なし</td><td>送信待ちの件数 / 一覧 / あるときだけ見せる要素</td></tr><tr><td><code>data-sendlater-auth</code></td><td>なし</td><td>ログインが切れたときだけ見せる要素</td></tr><tr><td><code>user</code></td><td>なし</td><td>利用者ID。<strong>共有端末では必ず指定する</strong></td></tr><tr><td><code>ttl</code></td><td><code>72</code></td><td>預かっておく時間（時間）</td></tr><tr><td><code>tokenUrl</code> / <code>tokenField</code></td><td><code>_csrf</code></td><td>送り直す前に CSRF トークンを取り直す URL と、欄の名前</td></tr></tbody></table></div>
-<h2 id="api">JavaScript から使う</h2><pre class="solo"><code>window.SENDLATER_CONFIG = { user: &#x27;1024&#x27;, ttl: 72, tokenUrl: &#x27;/csrf-token&#x27; };   // sendlater.js より前に書く
+&lt;script src=&quot;sendlater.min.js&quot; defer&gt;&lt;/script&gt;</code></pre></li>
+<li>次の「<a href="#server">サーバ側の準備</a>」を行います。</li>
+<li>パソコンの Chrome で入力画面を開き、F12 キーで開発者ツールを出して「Network（ネットワーク）」の「Offline（オフライン）」を選び、送信します。「この端末に預かりました」と出て、オンラインに戻すと送られれば完了です。</li>
+</ol>
+<p>ファイルを置かずに、CDN から読み込むこともできます。業務システムや、外部に接続できない環境では、ファイルを置く方法を使ってください。</p>
+<pre><code>&lt;script src=&quot;https://cdn.jsdelivr.net/gh/monou-jp/sendlater@1.1.0/sendlater.min.js&quot; defer&gt;&lt;/script&gt;</code></pre>
+
+<h2 id="server">サーバ側の準備</h2>
+<ul>
+<li><strong>二重登録を防ぐ:</strong> <code>Idempotency-Key</code> ヘッダーの値を記録し、同じ値が2回届いたら、2回目は登録せずに成功を返してください。送れたのに応答だけ届かなかった場合、同じ内容がもう一度届くためです。</li>
+<li><strong>入力の誤りは 422 などで返す:</strong> 誤りがあるときに、入力画面へ転送（リダイレクト）して知らせる作りだと、SendLater からは成功に見え、送信済みとして消えます。400番台の状態コードで返してください。</li>
+<li><strong>ログイン切れ:</strong> 401・419 を返すか、URL に <code>/login</code> を含む画面へ転送してください。ほかの URL なら <code>login</code> で指定できます。</li>
+<li><strong>CSRF 対策をしている場合:</strong> 預かっている間にトークンが古くなります。トークンを本文として返す URL を用意し、<code>tokenUrl</code> に指定してください。</li>
+</ul>
+<p>サーバの応答は、次のように扱います。</p>
+<div class="scroll"><table><thead><tr><th>応答</th><th>扱い</th></tr></thead><tbody><tr><td>200番台・300番台</td><td>送信済みとして消す</td></tr><tr><td>401・419、ログイン画面への転送</td><td>ログインし直すまで待つ</td></tr><tr><td>408・425・429・500番台、つながらない</td><td>間をあけて送り直す（5秒から倍々で、最長10分）</td></tr><tr><td>そのほかの400番台</td><td>内容の誤りとして止め、一覧に理由を出す</td></tr></tbody></table></div>
+
+<h2 id="options">指定できる項目</h2>
+<h3>HTML に書くもの</h3>
+<div class="scroll"><table><thead><tr><th>指定</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>data-sendlater</code>（form）</td><td>預かる対象にする。値は記録の種類の名前</td></tr>
+<tr><td><code>data-sendlater-label</code>（form）</td><td>一覧に出す名前。<code>{欄の名前}</code> で入力値を使える。省略するとページの題名</td></tr>
+<tr><td><code>data-sendlater-next</code>（form）</td><td>その場で送れたときに移る URL</td></tr>
+<tr><td><code>data-sendlater-keep</code>（form）</td><td>送信後も入力を消さない</td></tr>
+<tr><td><code>data-sendlater-message</code></td><td>結果の文を出す場所。フォームの中にあればそれを、なければページの最初のものを使う</td></tr>
+<tr><td><code>data-sendlater-count</code></td><td>送信待ちの件数を出す</td></tr>
+<tr><td><code>data-sendlater-list</code></td><td>送信待ちの一覧を出す（<code>ul</code> か <code>ol</code>）</td></tr>
+<tr><td><code>data-sendlater-show</code></td><td>送信待ちがあるときだけ見せる</td></tr>
+<tr><td><code>data-sendlater-auth</code></td><td>ログインが切れているときだけ見せる</td></tr>
+</tbody></table></div>
+<h3>設定（<code>window.SENDLATER_CONFIG</code>）</h3>
+<div class="scroll"><table><thead><tr><th>項目</th><th>既定値</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>user</code></td><td>なし</td><td>利用者ID。<strong>共有端末では必ず指定する</strong></td></tr>
+<tr><td><code>ttl</code></td><td><code>72</code></td><td>預かっておく時間（時間）。過ぎたら送らずに止め、一覧に理由を出す</td></tr>
+<tr><td><code>timeout</code></td><td><code>20</code></td><td>1回の送信を待つ秒数</td></tr>
+<tr><td><code>interval</code></td><td><code>30</code></td><td>送り直しを確かめる間隔（秒）</td></tr>
+<tr><td><code>tokenUrl</code> / <code>tokenField</code></td><td>なし / <code>_csrf</code></td><td>送り直す前に CSRF トークンを取り直す URL と、欄の名前</td></tr>
+<tr><td><code>login</code></td><td><code>/\/login\b/</code></td><td>転送先がこれに合えば、ログイン切れとみなす</td></tr>
+<tr><td><code>persist</code></td><td><code>false</code></td><td><code>true</code> にすると、預かったときにブラウザへ「容量が足りなくても消さないで」と頼む（Firefox では確認が出る）</td></tr>
+<tr><td><code>saved</code> / <code>sent</code> / <code>failed</code> / <code>auth</code></td><td>日本語の文</td><td>結果の文</td></tr>
+<tr><td><code>waiting</code> / <code>expired</code> / <code>rejected</code></td><td>日本語の文</td><td>一覧に出す状態。<code>{ttl}</code>・<code>{status}</code> を使える</td></tr>
+<tr><td><code>retryButton</code> / <code>removeButton</code> / <code>confirmRemove</code></td><td>日本語の文</td><td>一覧のボタンと、消す前の確認。<code>{label}</code> を使える</td></tr>
+<tr><td><code>onSent</code> / <code>onSaved</code> / <code>onFailed</code></td><td>なし</td><td>送れた・預かった・止まったときに呼ぶ関数</td></tr>
+</tbody></table></div>
+
+<h2 id="api">JavaScript から使う</h2><pre><code>window.SENDLATER_CONFIG = { user: &#x27;1024&#x27;, ttl: 72, tokenUrl: &#x27;/csrf-token&#x27; };   // sendlater.js より前に書く
 
 const n = (await SendLater.list()).length;      // 送信待ちの数
 SendLater.flush();                              // いますぐ送る
+SendLater.retry(id);                            // 止まった1件を送り直す
+SendLater.remove(id);                           // 1件を送らずに消す
 SendLater.clear(&#x27;1024&#x27;);                        // その人の分を消す（送っていない分も消えます）
-document.addEventListener(&#x27;sendlater:sent&#x27;, e =&gt; console.log(e.detail.label));</code></pre><p>サーバの応答は、次のように扱います。</p>
-<div class="scroll"><table><thead><tr><th>応答</th><th>扱い</th></tr></thead><tbody><tr><td>200番台・300番台</td><td>送信済みとして消す</td></tr><tr><td>401・419、ログイン画面への転送</td><td>ログインし直すまで待つ</td></tr><tr><td>408・429・500番台、つながらない</td><td>間をあけて送り直す</td></tr><tr><td>そのほかの400番台</td><td>内容の誤りとして止め、一覧に理由を出す</td></tr></tbody></table></div>
-<p>サーバ側では、<code>Idempotency-Key</code> ヘッダーの値を記録し、同じ値が2回届いたら、2回目は登録せずに成功を返してください。</p>
-<h2 id="notes">注意点</h2><ul><li><strong>二重登録を完全に防ぐには、サーバ側の対応が必要です。</strong> 送れたのに応答だけ届かなかった場合、同じ内容がもう一度届きます。</li><li><strong>入力内容は暗号化されず、その端末のブラウザに残ります。</strong> 患者情報などを扱う場合は、端末の管理（画面ロック、紛失時の対応）と、導入先の決まりを確認してください。</li><li>送るのは、このページ（SendLater を読み込むページ）を開いている間だけです。閉じている間は送りません。</li><li>電波のない場所でページそのものを開くことはできません。必要なら Service Worker と組み合わせてください。</li><li>ブラウザのデータを消すと、送信待ちの分も消えます。</li><li>パスワード欄のあるフォームには使えません。</li></ul>
-<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chromium で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
-</main></div><footer class="w"><p>BSD 3-Clause License / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>
+document.addEventListener(&#x27;sendlater:sent&#x27;, e =&gt; console.log(e.detail.label));
+document.addEventListener(&#x27;sendlater:change&#x27;, e =&gt; console.log(e.detail.count, e.detail.auth));</code></pre>
+<p>イベントは <code>sendlater:sent</code>（送れた）、<code>sendlater:saved</code>（預かった）、<code>sendlater:failed</code>（止まった）、<code>sendlater:change</code>（一覧が変わった）の4つです。</p>
+
+<h2 id="notes">注意点</h2>
+<div class="note"><p><strong>入力内容は暗号化されず、その端末のブラウザに残ります。</strong> 患者情報などを扱う場合は、端末の管理（画面ロック、紛失時の対応）と、導入先の決まりを確認してください。共有端末では <code>user</code> を必ず指定し、ログアウトのときに <code>SendLater.clear()</code> を呼ぶことも検討してください。</p></div>
+<ul>
+<li>二重登録を完全に防ぐには、<a href="#server">サーバ側の対応</a>が必要です。</li>
+<li>送るのは、SendLater を読み込んだページを開いている間だけです。閉じている間は送りません。</li>
+<li>電波のない場所でページそのものを開くことはできません。必要なら Service Worker と組み合わせてください。</li>
+<li>ブラウザのデータを消すと、送信待ちの分も消えます。</li>
+<li>期限を過ぎたものや、サーバに断られたものは、自動では消しません。一覧から「もう一度送る」か「消す」を選んでください。</li>
+<li>パスワード欄のあるフォームと、<code>method="post"</code> でないフォームには使えません（ふつうに送信されます）。</li>
+<li>ログイン画面が別のドメインにある（シングルサインオンなど）場合、ログイン切れを見分けられず「つながらない」として送り直し続けます。</li>
+</ul>
+
+<h2 id="env">動作環境</h2><p>Chrome・Edge・Firefox・Safari の最近の版を想定しています。Internet Explorer では動きません。動作確認は Chrome（Chromium）で行っています。ほかのブラウザで使う場合は、公開前に確認してください。</p>
+</main></div><footer class="w"><p>SendLater v1.1.0 / <a href="https://github.com/monou-jp/sendlater/blob/main/LICENSE">BSD 3-Clause License</a> / 制作: <a href="https://monou.jp">門王</a></p></footer></body></html>

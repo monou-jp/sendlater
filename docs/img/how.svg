@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif"><title>しくみ: 送信を押すと、まず端末に書きます。つながっていればすぐサーバへ送り、つながっていなければ端末に預かったまま待ち、電波が戻ったら古い順に送ります。</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b5c7a"/></marker></defs>
+<rect width="960" height="330" fill="#fff"/>
+<rect x="10" y="115" width="170" height="100" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+<text x="95" y="158" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2a36">送信を押す</text>
+<text x="95" y="186" text-anchor="middle" font-size="14" fill="#526371">入力と添付ファイル</text>
+<path d="M180 165H222" stroke="#0b5c7a" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="230" y="115" width="200" height="100" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+<text x="330" y="158" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2a36">まず端末に書く</text>
+<text x="330" y="186" text-anchor="middle" font-size="14" fill="#526371">画面が閉じても消えない</text>
+<path d="M430 145C470 145 470 60 510 60" fill="none" stroke="#0b5c7a" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M430 185C470 185 470 270 510 270" fill="none" stroke="#b26a00" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="522" y="128" font-size="14" fill="#0b5c7a">電波あり</text>
+<text x="522" y="214" font-size="14" fill="#b26a00">電波なし</text>
+<rect x="520" y="15" width="210" height="90" rx="8" fill="#0b5c7a"/>
+<text x="625" y="55" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">すぐサーバへ送る</text>
+<text x="625" y="82" text-anchor="middle" font-size="14" fill="#e3eef3">送れたら端末から消す</text>
+<rect x="520" y="225" width="210" height="90" rx="8" fill="#fff7e8" stroke="#b26a00" stroke-width="1.5"/>
+<text x="625" y="265" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2a36">端末に預かって待つ</text>
+<text x="625" y="292" text-anchor="middle" font-size="14" fill="#526371">一覧と件数を表示</text>
+<path d="M730 270C800 270 800 140 840 140" fill="none" stroke="#b26a00" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="742" y="305" font-size="14" fill="#b26a00">つながったら</text>
+<path d="M730 60H840" stroke="#0b5c7a" stroke-width="2.5" marker-end="url(#a)"/>
+<rect x="848" y="15" width="102" height="300" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+<text x="899" y="150" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2a36">サーバ</text>
+<text x="899" y="178" text-anchor="middle" font-size="13" fill="#526371">古い順に</text>
+<text x="899" y="197" text-anchor="middle" font-size="13" fill="#526371">届く</text>
+</svg>
